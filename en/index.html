@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xavier Vitali</title>
+<meta name="description" content="Xavier Vitali, Full Stack developer: Symfony, Angular and API Platform. Projects, skills and contact.">
+<link rel="alternate" hreflang="fr" href="https://xaviervitali.github.io/">
+<link rel="alternate" hreflang="en" href="https://xaviervitali.github.io/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (max 72rem) — identity header, then a ledger of projects, each a row with a fixed "fiche" column (status, stack, links) beside its story. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #16202a;
+  --muted: #586472;
+  --line: #dde2e7;
+  --accent: #1d5f86;
+  --accent-soft: #e3eef5;
+  --ok: #2f7a4b;
+  --wait: #9a6a12;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --surface: #182028; --ink: #e8edf2; --muted: #9aa7b4; --line: #2a3540;
+    --accent: #7db8de; --accent-soft: #1c3142; --ok: #73c793; --wait: #e0b25c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --surface: #182028; --ink: #e8edf2; --muted: #9aa7b4; --line: #2a3540;
+  --accent: #7db8de; --accent-soft: #1c3142; --ok: #73c793; --wait: #e0b25c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; }
+img { max-width: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 72rem; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.mark { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.92rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.top nav a.lang { color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem; border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.45rem; }
+.top nav a.lang:hover { border-color: var(--accent); }
+
+/* Identity */
+.intro { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem; padding-block: 4rem 3.5rem; align-items: end; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.intro h1 { font-size: clamp(2.3rem, 5.5vw, 3.6rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em; }
+.intro h1 span { color: var(--muted); font-weight: 700; display: block; font-size: 0.55em; letter-spacing: -0.01em; margin-top: 0.6rem; }
+.intro .lede { margin-top: 1.5rem; font-size: 1.1rem; max-width: 38rem; color: var(--ink); }
+.facts { display: grid; gap: 0; border-top: 1px solid var(--line); font-size: 0.93rem; }
+.facts div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-family: var(--font-mono); font-size: 0.8rem; padding-top: 0.15rem; }
+.facts dd { margin: 0; }
+
+/* Sections */
+section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.sec-head h2 { font-size: 1.7rem; letter-spacing: -0.015em; }
+.sec-head p { color: var(--muted); font-size: 0.95rem; max-width: 34rem; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+.about p + p { margin-top: 1rem; }
+.about .col p { max-width: 36rem; }
+
+/* Projects */
+.projects { display: grid; gap: 1.5rem; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 16rem minmax(0, 1fr); overflow: hidden; }
+.fiche { padding: 1.5rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 1.1rem; }
+.fiche h3 { font-size: 1.35rem; letter-spacing: -0.01em; }
+.platform { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+.status { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 500; }
+.status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.status.ok { color: var(--ok); }
+.status.wait { color: var(--wait); }
+.status.priv { color: var(--muted); }
+.stack { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0; }
+.stack li { font-family: var(--font-mono); font-size: 0.74rem; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--accent-soft); color: var(--ink); }
+.links { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; margin-top: auto; }
+.links a { font-weight: 500; }
+.body { padding: 1.5rem 1.75rem; display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+.label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.minor .body p + p { margin-top: 0.75rem; }
+.body ul.points { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.25rem; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.shots figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+
+.minor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.minor .proj { grid-template-columns: minmax(0, 1fr); }
+.minor .fiche { border-right: 0; border-bottom: 1px solid var(--line); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.skills h3 { font-size: 1rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent); }
+.skills ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; font-size: 0.95rem; }
+.skills li small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.contact a.card { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; transition: border-color .15s; }
+.contact a.card:hover { border-color: var(--accent); }
+.contact .label { margin-bottom: 0.4rem; }
+.contact strong { font-family: var(--font-display); font-size: 1.05rem; display: block; }
+.contact span { color: var(--accent); font-size: 0.88rem; word-break: break-all; }
+
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 860px) {
+  .intro, .about { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .intro { padding-block: 2.5rem; }
+  .proj { grid-template-columns: minmax(0, 1fr); }
+  .fiche { border-right: 0; border-bottom: 1px solid var(--line); }
+  .minor { grid-template-columns: minmax(0, 1fr); }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .skills, .shots { grid-template-columns: minmax(0, 1fr); }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .body { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Xavier Vitali</div>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="lang" href="../" hreflang="fr" lang="fr" title="Version française">FR</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Full Stack Developer</p>
+      <h1>Xavier Vitali<span>Symfony, Angular, API Platform, and Apple apps in Swift</span></h1>
+      <p class="lede">I build web applications, REST APIs and custom business tools. In my own time, I also ship native apps for Mac and Apple TV.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Looking for</dt><dd>Full Stack Developer role</dd></div>
+      <div><dt>Back-end</dt><dd>Symfony, API Platform, PHP</dd></div>
+      <div><dt>Front-end</dt><dd>Angular, TypeScript</dd></div>
+      <div><dt>Apple</dt><dd>Swift, SwiftUI (macOS, tvOS)</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/xaviervitali">github.com/xaviervitali</a></dd></div>
+    </dl>
+  </div>
+
+  <section id="about">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div class="col">
+        <p>Full Stack developer specialised in Symfony, Angular and API Platform. I build modern web applications, fast REST APIs and custom business tools.</p>
+        <p>I love software development, automation and new technologies, and I make a point of building solutions that are robust, scalable and easy to use.</p>
+      </div>
+      <div class="col">
+        <p>My projects cover the whole stack: JWT-secured APIs, Angular front ends, AI services (Mistral, Claude) built into business tools, and native Apple apps, down to porting a networking library to tvOS.</p>
+        <p>The projects below are personal projects. The code of the public ones is on GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>For each one: the problem, what the app does, the stack and the links.</p>
+    </div>
+
+    <div class="projects">
+
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>TVGuard</h3>
+            <p class="platform">tvOS 17+ · Apple TV</p>
+          </div>
+          <span class="status ok">Open source, MIT licence</span>
+          <ul class="stack">
+            <li>Swift</li><li>SwiftUI</li><li>NetworkExtension</li><li>WireGuardKit</li><li>Go</li><li>Keychain</li><li>XcodeGen</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/xaviervitali/TVGuard">Code on GitHub</a>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <p class="label">Problem</p>
+            <p>There was no simple WireGuard VPN client for Apple TV, and typing a configuration with the remote is painful.</p>
+          </div>
+          <div>
+            <p class="label">What the app does</p>
+            <ul class="points">
+              <li>Import a <code>.conf</code> file from your phone: the Apple TV shows a QR code and opens a small local HTTP server, running only during the import.</li>
+              <li>One click to connect or disconnect. A Packet Tunnel extension runs on WireGuardKit, which I ported to tvOS (platform support, wireguard-go build).</li>
+              <li>No account and no analytics: private keys stay in the Keychain, shared between the app and the extension.</li>
+              <li>English and French interface.</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure><img src="../img/tvguard-1.jpg" alt="TVGuard: list of VPN profiles, one connected" loading="lazy" width="1400" height="787"><figcaption>Profile list</figcaption></figure>
+            <figure><img src="../img/tvguard-2.jpg" alt="TVGuard: import screen with QR code" loading="lazy" width="1400" height="787"><figcaption>QR code import</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>WallSplit</h3>
+            <p class="platform">macOS · v2.0</p>
+          </div>
+          <span class="status wait">Submitted to the Mac App Store</span>
+          <ul class="stack">
+            <li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>Vision</li><li>Combine</li><li>API REST</li>
+          </ul>
+          <div class="links">
+            <a href="https://wallsplit.xaver-vitali.ovh/">App website</a>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <p class="label">Problem</p>
+            <p>macOS only takes one image per display, so a panoramic photo cannot span several monitors as one picture.</p>
+          </div>
+          <div>
+            <p class="label">What the app does</p>
+            <ul class="points">
+              <li>Reads the real display layout (position, resolution, Retina), slices the image to match and applies each part to the right display.</li>
+              <li>On-device Smart Crop with Vision: face detection and attention-based saliency.</li>
+              <li>Preview before applying, 9-position anchor grid, saved presets.</li>
+              <li>Image search across Unsplash, Pexels, Wallhaven, Pixabay and the NASA Image Library.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>JobTracking</h3>
+            <p class="platform">Web · API + SPA</p>
+          </div>
+          <span class="status ok">Public code</span>
+          <ul class="stack">
+            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Mistral AI</li><li>Angular 17</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/xaviervitali/jobTracking">Code on GitHub</a>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <p class="label">Problem</p>
+            <p>A job search means dozens of applications, follow-ups and contacts to keep track of.</p>
+          </div>
+          <div>
+            <p class="label">What the app does</p>
+            <ul class="points">
+              <li>Tracks applications and related actions, with a dashboard and progress charts.</li>
+              <li>Pulls job offers from the Adzuna and France Travail APIs.</li>
+              <li>Generates cover letters with AI (Mistral) from the uploaded CV and the job description.</li>
+              <li>Exportable address book, CV library and reminders.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>RentManager</h3>
+            <p class="platform">Web · PWA</p>
+          </div>
+          <span class="status priv">Live · private code</span>
+          <ul class="stack">
+            <li>Symfony</li><li>API Platform</li><li>JWT</li><li>OAuth Google</li><li>SDK Anthropic</li><li>Angular</li><li>PrimeNG</li><li>Chart.js</li>
+          </ul>
+          <div class="links">
+            <a href="https://rent-manager.xaver-vitali.ovh/">Open the app</a>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <p class="label">Problem</p>
+            <p>Landlords manage their properties, leases and tenant communication across scattered tools.</p>
+          </div>
+          <div>
+            <p class="label">What the app does</p>
+            <ul class="points">
+              <li>Manages properties, leases, tenants, charges and rent receipts, with multi-member organisations.</li>
+              <li>Tenant portal: receipts, property documents, lease contract and messaging with the landlord.</li>
+              <li>Yearly tax result per property, and help with the French tax return.</li>
+              <li>Built-in chat assistant powered by Anthropic's Claude API.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="minor" style="margin-top:1.5rem">
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>CanalPrimiXPlus</h3>
+            <p class="platform">Web and mobile · Expo</p>
+          </div>
+          <ul class="stack">
+            <li>React Native</li><li>Expo Router</li><li>TypeScript</li><li>Supabase</li><li>API TMDB</li>
+          </ul>
+          <div class="links"><a href="https://canalprimixplus.xaver-vitali.ovh/">Open the app</a><a href="https://github.com/xaviervitali/canalprimixplus">Code on GitHub</a></div>
+        </div>
+        <div class="body">
+          <p>Films and series available on your own streaming services, a random pick, watch tracking and viewing stats. Data comes from the TMDB API, called through a Supabase Edge Function so the key stays server-side. Accounts and per-user data isolation with Supabase (Row Level Security).</p>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>Anagrammeur</h3>
+            <p class="platform">Web · JavaScript</p>
+          </div>
+          <ul class="stack">
+            <li>JavaScript</li><li>Fetch API</li><li>Bootstrap</li>
+          </ul>
+          <div class="links"><a href="https://anagrammeur.xaver-vitali.ovh/">Open the tool</a></div>
+        </div>
+        <div class="body">
+          <p>Finds the French words you can make from a set of letters, with filters on how the word starts and ends. Words come from the poocoo.fr service.</p>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>RetroEQ</h3>
+            <p class="platform">tvOS · Apple TV</p>
+          </div>
+          <ul class="stack">
+            <li>Swift</li><li>SwiftUI</li><li>MediaPlayer</li>
+          </ul>
+          <div class="links"><a href="https://github.com/xaviervitali/RetroEQ">Code on GitHub</a></div>
+        </div>
+        <div class="body">
+          <p>Retro audio visualizer for Apple TV with four styles: frequency bars, neon waves, VU meter and circular spectrum. tvOS gives no access to other apps' audio, so the animation is generated by oscillators and gets livelier while media is playing. The current title and artist are shown on screen.</p>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>Synology NAS tools</h3>
+            <p class="platform">macOS and web · DSM API</p>
+          </div>
+          <ul class="stack">
+            <li>Electron</li><li>React</li><li>Vite</li><li>Tailwind</li><li>ApexCharts</li><li>Docker</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/xaviervitali/nas-tray">NAS Tray on GitHub</a>
+            <a href="https://github.com/xaviervitali/nas-dashboard">Dashboard on GitHub</a>
+          </div>
+        </div>
+        <div class="body">
+          <p><strong>NAS Tray</strong> shows a Synology NAS's CPU, memory, network throughput and temperature in the Mac menu bar, with a short history. API calls go through Electron's main process.</p>
+          <p><strong>The web dashboard</strong> brings together volumes, disks (temperature and SMART status), Docker services and shortcuts to the NAS apps. It is served by nginx in a Docker container on the NAS.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <h2>Skills</h2>
+      <p>The technologies used in the projects shown here.</p>
+    </div>
+    <div class="skills">
+      <div>
+        <h3>Back-end</h3>
+        <ul>
+          <li>Symfony<small>API Platform, Doctrine, Messenger</small></li>
+          <li>PHP</li>
+          <li>API REST<small>JWT authentication, Google OAuth</small></li>
+          <li>MySQL</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Front-end</h3>
+        <ul>
+          <li>Angular<small>PrimeNG, PWA</small></li>
+          <li>TypeScript, JavaScript</li>
+          <li>React, React Native<small>Expo, Vite</small></li>
+          <li>Tailwind CSS, Bootstrap</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Apple</h3>
+        <ul>
+          <li>Swift, SwiftUI</li>
+          <li>AppKit, Vision</li>
+          <li>NetworkExtension</li>
+          <li>macOS and tvOS</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools and integrations</h3>
+        <ul>
+          <li>Docker, Git, Linux</li>
+          <li>AI APIs<small>Mistral, Anthropic</small></li>
+          <li>Supabase</li>
+          <li>Electron</li>
+          <li>Xcode, XcodeGen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head">
+      <h2>Contact</h2>
+      <p>The easiest way to reach me is a message on LinkedIn.</p>
+    </div>
+    <div class="contact">
+      <a class="card" href="https://www.linkedin.com/in/xavier-vitali/">
+        <p class="label">LinkedIn</p>
+        <strong>Xavier Vitali</strong>
+        <span>linkedin.com/in/xavier-vitali</span>
+      </a>
+      <a class="card" href="https://github.com/xaviervitali">
+        <p class="label">GitHub</p>
+        <strong>xaviervitali</strong>
+        <span>github.com/xaviervitali</span>
+      </a>
+      <a class="card" href="https://wallsplit.xaver-vitali.ovh/">
+        <p class="label">Live projects</p>
+        <strong>xaver-vitali.ovh</strong>
+        <span>wallsplit.xaver-vitali.ovh</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>© 2026 Xavier Vitali</footer>
+</div>
+
+</body>
+</html>
