@@ -112,7 +112,12 @@ section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .minor .fiche { border-right: 0; border-bottom: 1px solid var(--line); }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 1.5rem 2rem; }
+.exp { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 16rem minmax(0, 1fr); overflow: hidden; }
+.exp .fiche h3 { font-size: 1.35rem; }
+.exp .body { padding: 1.5rem; }
+.exp .body ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+@media (max-width: 760px) { .exp { grid-template-columns: minmax(0, 1fr); } .exp .fiche { border-right: 0; border-bottom: 1px solid var(--line); } }
 .skills h3 { font-size: 1rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent); }
 .skills ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; font-size: 0.95rem; }
 .skills li small { display: block; color: var(--muted); font-size: 0.8rem; }
@@ -151,6 +156,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
     <div class="mark">Xavier Vitali</div>
     <nav aria-label="Sections">
       <a href="#a-propos">À propos</a>
+      <a href="#experience">Expérience</a>
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
@@ -186,6 +192,36 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
       </div>
     </div>
   </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <h2>Expérience</h2>
+      <p>Mon poste actuel, décrit sans données internes ni noms de clients.</p>
+    </div>
+    <article class="exp">
+      <div class="fiche">
+        <div>
+          <h3>axOptim</h3>
+          <p class="platform">Poste actuel</p>
+        </div>
+        <p>Développement d'outils internes et intégration de données</p>
+        <div>
+          <p class="label">Stack</p>
+          <ul class="stack"><li>PHP</li><li>API REST</li><li>MySQL</li><li>SQL</li><li>JWT</li><li>Google Apps Script</li><li>cron</li></ul>
+        </div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>Import automatisé, en PHP, des données d'un logiciel de gestion d'activité et d'un logiciel comptable par leurs API REST : mapping des champs, upsert, découpage par société et par mois, reprise d'historique, rapport de chaque exécution.</li>
+          <li>Développement d'endpoints sur l'API interne de l'entreprise (PHP, authentification JWT), appelés par des scripts Google Apps Script.</li>
+          <li>Automatisation Google Drive avec Apps Script : création et partage des dossiers de chaque affaire à partir de la base de données.</li>
+          <li>Système d'alertes sur les missions : cadrage des règles avec les équipes métier, requêtes de sélection, envoi des e-mails et journal des envois.</li>
+          <li>Modélisation MySQL et vues SQL de reporting (chiffre d'affaires, temps réalisés et prévisionnels), fiabilisation des données : diagnostic de doublons, ajout de clés, imports passés en upsert.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
 
   <section id="projets">
     <div class="sec-head">
@@ -395,16 +431,17 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
   <section id="competences">
     <div class="sec-head">
       <h2>Compétences</h2>
-      <p>Les technologies utilisées dans les projets présentés ici.</p>
+      <p>Les technologies de mon poste actuel et des projets présentés ici.</p>
     </div>
     <div class="skills">
       <div>
         <h3>Back-end</h3>
         <ul>
           <li>Symfony<small>API Platform, Doctrine, Messenger</small></li>
+          <li>Laravel<small>Inertia, Sanctum</small></li>
           <li>PHP</li>
+          <li>Node.js, Express</li>
           <li>API REST<small>authentification JWT, OAuth Google</small></li>
-          <li>MySQL</li>
         </ul>
       </div>
       <div>
@@ -413,7 +450,19 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           <li>Angular<small>PrimeNG, PWA</small></li>
           <li>TypeScript, JavaScript</li>
           <li>React, React Native<small>Expo, Vite</small></li>
+          <li>Vue.js, Nuxt</li>
+          <li>Twig, Sass</li>
           <li>Tailwind CSS, Bootstrap</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Données et automatisation</h3>
+        <ul>
+          <li>MySQL, MariaDB<small>vues SQL, fonctions JSON</small></li>
+          <li>PostgreSQL</li>
+          <li>Import de données<small>API tierces, upsert, reprise d'historique</small></li>
+          <li>Tâches planifiées (cron)</li>
+          <li>Google Apps Script<small>API Google Drive</small></li>
         </ul>
       </div>
       <div>
@@ -432,6 +481,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           <li>API d'IA<small>Mistral, Anthropic</small></li>
           <li>Supabase</li>
           <li>Electron</li>
+          <li>phpMyAdmin</li>
           <li>Xcode, XcodeGen</li>
         </ul>
       </div>

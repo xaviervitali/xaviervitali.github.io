@@ -112,7 +112,12 @@ section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .minor .fiche { border-right: 0; border-bottom: 1px solid var(--line); }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 1.5rem 2rem; }
+.exp { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 16rem minmax(0, 1fr); overflow: hidden; }
+.exp .fiche h3 { font-size: 1.35rem; }
+.exp .body { padding: 1.5rem; }
+.exp .body ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+@media (max-width: 760px) { .exp { grid-template-columns: minmax(0, 1fr); } .exp .fiche { border-right: 0; border-bottom: 1px solid var(--line); } }
 .skills h3 { font-size: 1rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent); }
 .skills ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; font-size: 0.95rem; }
 .skills li small { display: block; color: var(--muted); font-size: 0.8rem; }
@@ -151,6 +156,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
     <div class="mark">Xavier Vitali</div>
     <nav aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -186,6 +192,36 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
       </div>
     </div>
   </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <p>My current job, described without internal data or client names.</p>
+    </div>
+    <article class="exp">
+      <div class="fiche">
+        <div>
+          <h3>axOptim</h3>
+          <p class="platform">Current position</p>
+        </div>
+        <p>Internal tools and data integration</p>
+        <div>
+          <p class="label">Stack</p>
+          <ul class="stack"><li>PHP</li><li>REST APIs</li><li>MySQL</li><li>SQL</li><li>JWT</li><li>Google Apps Script</li><li>cron</li></ul>
+        </div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>Automated PHP imports from a business management system and an accounting system through their REST APIs: field mapping, upserts, per-company and per-month windows, history backfills, a report for each run.</li>
+          <li>Endpoints on the company's internal API (PHP, JWT authentication), called from Google Apps Script.</li>
+          <li>Google Drive automation with Apps Script: creating and sharing a folder for each contract, driven by the database.</li>
+          <li>Alerts on ongoing missions: rules defined with business teams, selection queries, e-mail sending and a log of what was sent.</li>
+          <li>MySQL modelling and SQL reporting views (revenue, actual and forecast time), plus data cleanup: tracking down duplicates, adding keys, moving imports to upserts.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
 
   <section id="projects">
     <div class="sec-head">
@@ -395,16 +431,17 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
   <section id="skills">
     <div class="sec-head">
       <h2>Skills</h2>
-      <p>The technologies used in the projects shown here.</p>
+      <p>The technologies from my current job and the projects shown here.</p>
     </div>
     <div class="skills">
       <div>
         <h3>Back-end</h3>
         <ul>
           <li>Symfony<small>API Platform, Doctrine, Messenger</small></li>
+          <li>Laravel<small>Inertia, Sanctum</small></li>
           <li>PHP</li>
-          <li>API REST<small>JWT authentication, Google OAuth</small></li>
-          <li>MySQL</li>
+          <li>Node.js, Express</li>
+          <li>REST APIs<small>JWT authentication, Google OAuth</small></li>
         </ul>
       </div>
       <div>
@@ -413,7 +450,19 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           <li>Angular<small>PrimeNG, PWA</small></li>
           <li>TypeScript, JavaScript</li>
           <li>React, React Native<small>Expo, Vite</small></li>
+          <li>Vue.js, Nuxt</li>
+          <li>Twig, Sass</li>
           <li>Tailwind CSS, Bootstrap</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data and automation</h3>
+        <ul>
+          <li>MySQL, MariaDB<small>SQL views, JSON functions</small></li>
+          <li>PostgreSQL</li>
+          <li>Data imports<small>third-party APIs, upserts, backfills</small></li>
+          <li>Scheduled jobs (cron)</li>
+          <li>Google Apps Script<small>Google Drive API</small></li>
         </ul>
       </div>
       <div>
@@ -432,6 +481,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           <li>AI APIs<small>Mistral, Anthropic</small></li>
           <li>Supabase</li>
           <li>Electron</li>
+          <li>phpMyAdmin</li>
           <li>Xcode, XcodeGen</li>
         </ul>
       </div>
