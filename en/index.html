@@ -106,6 +106,10 @@ section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
 .shots figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+.demo { margin: 0.25rem 0 0; }
+.demo video { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #f6f7f9; }
+.demo.tall video { width: auto; max-width: 100%; max-height: 440px; }
+.demo figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
 
 .minor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .minor .proj { grid-template-columns: minmax(0, 1fr); }
@@ -258,6 +262,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
               <li>Image search across Unsplash, Pexels, Wallhaven, Pixabay and the NASA Image Library.</li>
             </ul>
           </div>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="1280" height="340" aria-label="Video sent to Apple for review: one image spread across three displays"><source src="../video/wallsplit.mp4" type="video/mp4"></video>
+            <figcaption>Video sent to Apple for review: one image spread across three displays</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -269,7 +277,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           </div>
           <span class="status ok">Public code</span>
           <ul class="stack">
-            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Mistral AI</li><li>Angular 17</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
+            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Claude</li><li>ChatGPT</li><li>Mistral AI</li><li>Angular 19</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
           </ul>
           <div class="links">
             <a href="https://job-tracking-front.xaver-vitali.ovh/">Open the app</a>
@@ -285,11 +293,16 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
             <p class="label">What the app does</p>
             <ul class="points">
               <li>Tracks applications and related actions, with a dashboard and progress charts.</li>
-              <li>Pulls job offers from the Adzuna and France Travail APIs.</li>
-              <li>Generates cover letters with AI (Mistral) from the uploaded CV and the job description.</li>
-              <li>Exportable address book, CV library and reminders.</li>
+              <li>Pulls job offers from the Adzuna and France Travail APIs across several keywords, cached for the day; imports an offer from its link, and LinkedIn applications.</li>
+              <li>One-click application prep: picks the CV that best matches the offer, drafts the cover letter, opens the offer and starts the tracking.</li>
+              <li>AI cover letters using each user's own API key, from Claude, ChatGPT or Mistral, encrypted on the server and capped daily.</li>
+              <li>CV library with signed, expiring share links for recruiters; exportable address book and reminders.</li>
             </ul>
           </div>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="1280" height="720" aria-label="Demo with made-up data: tracking, cover letter, bulk action, application prep, CV sharing"><source src="../video/jobtracking.webm" type="video/webm"></video>
+            <figcaption>Demo with made-up data: tracking, cover letter, bulk action, application prep, CV sharing</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -321,6 +334,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
               <li>Built-in chat assistant powered by Anthropic's Claude API.</li>
             </ul>
           </div>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="1280" height="720" aria-label="The app’s demo mode: dashboard, properties, tenants, categories"><source src="../video/rentmanager.webm" type="video/webm"></video>
+            <figcaption>The app’s demo mode: dashboard, properties, tenants, categories</figcaption>
+          </figure>
         </div>
       </article>
     </div>
@@ -339,6 +356,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
         <div class="body">
           <p>Films and series available on your own streaming services, a random pick, watch tracking and viewing stats. Data comes from the TMDB API, called through a Supabase Edge Function so the key stays server-side. Accounts and per-user data isolation with Supabase (Row Level Security).</p>
+          <figure class="demo tall">
+            <video muted loop playsinline preload="none" width="390" height="780" aria-label="Preferences, suggested films and series, random pick"><source src="../video/canalprimixplus.webm" type="video/webm"></video>
+            <figcaption>Preferences, suggested films and series, random pick</figcaption>
+          </figure>
         </div>
       </article>
       <article class="proj">
@@ -354,6 +375,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
         <div class="body">
           <p>Finds the French words you can make from a set of letters, with filters on how the word starts and ends. Words come from the poocoo.fr service.</p>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="760" height="560" aria-label="Anagram search, “?” wildcard and fixed first letter"><source src="../video/anagrammeur.webm" type="video/webm"></video>
+            <figcaption>Anagram search, “?” wildcard and fixed first letter</figcaption>
+          </figure>
         </div>
       </article>
       <article class="proj">
@@ -369,6 +394,21 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
         <div class="body">
           <p>Retro audio visualizer for Apple TV with four styles: frequency bars, neon waves, VU meter and circular spectrum. tvOS gives no access to other apps' audio, so the animation is generated by oscillators and gets livelier while media is playing. The current title and artist are shown on screen.</p>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>QbtBar</h3>
+            <p class="platform">macOS · menu bar</p>
+          </div>
+          <ul class="stack">
+            <li>Swift</li><li>AppKit</li><li>qBittorrent API</li>
+          </ul>
+          <div class="links"><a href="https://github.com/xaviervitali/QbtBar">Code on GitHub</a></div>
+        </div>
+        <div class="body">
+          <p>Shows a remote qBittorrent server's download and upload speed in the Mac menu bar, with session totals and the time left on the next download to finish. The menu lists free space, external IP, DHT nodes and active downloads, and opens the web UI in one click. Written in Swift with AppKit and no dependencies; the Web API session is renewed automatically when it expires.</p>
         </div>
       </article>
       <article class="proj">
@@ -468,5 +508,15 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
   <footer>© 2026 Xavier Vitali</footer>
 </div>
 
+<script>
+// Les démos ne se chargent et ne jouent que lorsqu'elles sont visibles.
+(() => {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll('.demo video').forEach(v => io.observe(v));
+})();
+</script>
 </body>
 </html>

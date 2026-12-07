@@ -106,6 +106,10 @@ section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
 .shots figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+.demo { margin: 0.25rem 0 0; }
+.demo video { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #f6f7f9; }
+.demo.tall video { width: auto; max-width: 100%; max-height: 440px; }
+.demo figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
 
 .minor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .minor .proj { grid-template-columns: minmax(0, 1fr); }
@@ -258,6 +262,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
               <li>Recherche d'images dans Unsplash, Pexels, Wallhaven, Pixabay et la bibliothèque d'images de la NASA.</li>
             </ul>
           </div>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="1280" height="340" aria-label="Vidéo envoyée à Apple pour la validation : une image répartie sur trois écrans"><source src="video/wallsplit.mp4" type="video/mp4"></video>
+            <figcaption>Vidéo envoyée à Apple pour la validation : une image répartie sur trois écrans</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -269,7 +277,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           </div>
           <span class="status ok">Code public</span>
           <ul class="stack">
-            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Mistral AI</li><li>Angular 17</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
+            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Claude</li><li>ChatGPT</li><li>Mistral AI</li><li>Angular 19</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
           </ul>
           <div class="links">
             <a href="https://job-tracking-front.xaver-vitali.ovh/">Ouvrir l'application</a>
@@ -285,11 +293,16 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
             <p class="label">Ce que fait l'application</p>
             <ul class="points">
               <li>Suivi des candidatures et des actions associées, avec un tableau de bord et des graphiques de progression.</li>
-              <li>Récupération d'offres via les API Adzuna et France Travail.</li>
-              <li>Génération de lettres de motivation par IA (Mistral) à partir du CV importé et de l'offre.</li>
-              <li>Carnet d'adresses exportable, CVthèque et rappels.</li>
+              <li>Offres récupérées via les API Adzuna et France Travail, sur plusieurs mots-clés et mises en cache pour la journée ; import d'une offre depuis son lien et des candidatures LinkedIn.</li>
+              <li>Préparation d'une candidature en un clic : choix du CV le plus proche de l'offre, lettre de motivation, ouverture de l'offre et suivi créé automatiquement.</li>
+              <li>Lettres de motivation par IA avec la clé API de chaque utilisateur, au choix Claude, ChatGPT ou Mistral, chiffrée sur le serveur et soumise à un quota quotidien.</li>
+              <li>CVthèque avec liens de partage temporaires et signés pour les recruteurs ; carnet d'adresses exportable et rappels.</li>
             </ul>
           </div>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="1280" height="720" aria-label="Démo avec des données fictives : suivi, lettre de motivation, action groupée, préparation d’une candidature, partage de CV"><source src="video/jobtracking.webm" type="video/webm"></video>
+            <figcaption>Démo avec des données fictives : suivi, lettre de motivation, action groupée, préparation d’une candidature, partage de CV</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -321,6 +334,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
               <li>Assistant conversationnel intégré, branché sur l'API Claude d'Anthropic.</li>
             </ul>
           </div>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="1280" height="720" aria-label="Mode démo de l’application : tableau de bord, logements, locataires, catégories"><source src="video/rentmanager.webm" type="video/webm"></video>
+            <figcaption>Mode démo de l’application : tableau de bord, logements, locataires, catégories</figcaption>
+          </figure>
         </div>
       </article>
     </div>
@@ -339,6 +356,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
         <div class="body">
           <p>Les films et séries disponibles sur ses propres plateformes de streaming, une suggestion au hasard, le suivi de ce qu'on a vu et des statistiques de visionnage. Les données viennent de l'API TMDB, appelée via une Edge Function Supabase pour garder la clé côté serveur. Comptes et données isolés par utilisateur avec Supabase (Row Level Security).</p>
+          <figure class="demo tall">
+            <video muted loop playsinline preload="none" width="390" height="780" aria-label="Préférences, films et séries proposés, suggestion"><source src="video/canalprimixplus.webm" type="video/webm"></video>
+            <figcaption>Préférences, films et séries proposés, suggestion</figcaption>
+          </figure>
         </div>
       </article>
       <article class="proj">
@@ -354,6 +375,10 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
         <div class="body">
           <p>Trouve les mots que l'on peut former avec un jeu de lettres, avec un filtre sur le début et la fin du mot. Les mots viennent du service poocoo.fr.</p>
+          <figure class="demo">
+            <video muted loop playsinline preload="none" width="760" height="560" aria-label="Recherche d’anagrammes, joker « ? » et lettre imposée"><source src="video/anagrammeur.webm" type="video/webm"></video>
+            <figcaption>Recherche d’anagrammes, joker « ? » et lettre imposée</figcaption>
+          </figure>
         </div>
       </article>
       <article class="proj">
@@ -369,6 +394,21 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
         <div class="body">
           <p>Visualiseur audio rétro pour Apple TV, avec quatre styles : barres de fréquences, ondes néon, VU-mètre et spectre circulaire. tvOS ne donnant pas accès au son des autres apps, l'animation est générée par des oscillateurs et s'intensifie quand un média est en lecture. Le titre et l'artiste en cours s'affichent à l'écran.</p>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="fiche">
+          <div>
+            <h3>QbtBar</h3>
+            <p class="platform">macOS · barre de menus</p>
+          </div>
+          <ul class="stack">
+            <li>Swift</li><li>AppKit</li><li>API qBittorrent</li>
+          </ul>
+          <div class="links"><a href="https://github.com/xaviervitali/QbtBar">Code sur GitHub</a></div>
+        </div>
+        <div class="body">
+          <p>Affiche dans la barre de menus du Mac la vitesse de réception et d'émission d'un serveur qBittorrent distant, avec le total de la session et le temps restant du prochain téléchargement. Le menu détaille l'espace libre, l'IP externe, les nœuds DHT et les téléchargements en cours, et ouvre l'interface web en un clic. Écrit en Swift avec AppKit, sans dépendance ; la session de l'API Web est renouvelée automatiquement quand elle expire.</p>
         </div>
       </article>
       <article class="proj">
@@ -468,5 +508,15 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
   <footer>© 2026 Xavier Vitali</footer>
 </div>
 
+<script>
+// Les démos ne se chargent et ne jouent que lorsqu'elles sont visibles.
+(() => {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll('.demo video').forEach(v => io.observe(v));
+})();
+</script>
 </body>
 </html>
