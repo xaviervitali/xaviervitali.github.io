@@ -223,7 +223,7 @@ html { scroll-behavior: smooth; }
         <li><a href="#rentmanager"><strong>RentManager</strong><span>Web · PWA</span></a></li>
         <li><a href="#canalprimixplus"><strong>CanalPrimiXPlus</strong><span>Web et mobile · Expo</span></a></li>
         <li><a href="#plateau-lettres"><strong>Plateau de lettres</strong><span>Web · JavaScript</span></a></li>
-        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS · Apple TV</span></a></li>
+        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS · abandonné</span></a></li>
         <li><a href="#qbtbar"><strong>QbtBar</strong><span>macOS · barre de menus</span></a></li>
         <li><a href="#nas-synology"><strong>Outils NAS Synology</strong><span>macOS et web · API DSM</span></a></li>
       </ol>
@@ -419,13 +419,14 @@ html { scroll-behavior: smooth; }
             <h3>RetroEQ</h3>
             <p class="platform">tvOS · Apple TV</p>
           </div>
+          <span class="status priv">Projet abandonné</span>
           <ul class="stack">
             <li>Swift</li><li>SwiftUI</li><li>MediaPlayer</li>
           </ul>
           <div class="links"><a href="https://github.com/xaviervitali/RetroEQ">Code sur GitHub</a></div>
         </div>
         <div class="body">
-          <p>Visualiseur audio rétro pour Apple TV, avec quatre styles : barres de fréquences, ondes néon, VU-mètre et spectre circulaire. tvOS ne donnant pas accès au son des autres apps, l'animation est générée par des oscillateurs et s'intensifie quand un média est en lecture. Le titre et l'artiste en cours s'affichent à l'écran.</p>
+          <p>Visualiseur audio rétro pour Apple TV, avec quatre styles : barres de fréquences, ondes néon, VU-mètre et spectre circulaire. Le prototype tourne sur Apple TV et détecte la lecture en cours. Le projet s'est arrêté sur une limite de la plateforme : tvOS ne donne à aucune app accès au flux audio du système, l'animation ne peut donc pas suivre réellement la musique, et le titre et l'artiste ne sont disponibles que pour l'app Musique d'Apple.</p>
         </div>
       </article>
       <article class="proj" id="qbtbar">
