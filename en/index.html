@@ -131,6 +131,24 @@ section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 
 footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
+/* Project index */
+html { scroll-behavior: smooth; }
+.proj { scroll-margin-top: 1.5rem; }
+.proj-index { margin: -0.5rem 0 2rem; }
+.proj-index ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem; counter-reset: proj; }
+.proj-index li { counter-increment: proj; }
+.proj-index a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; height: 100%; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.proj-index a::before { content: counter(proj, decimal-leading-zero); grid-row: span 2; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+.proj-index a:hover { border-color: var(--accent); }
+.proj-index strong { font-family: var(--font-display); font-size: 0.98rem; }
+.proj-index span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 560px) {
+  .proj-index ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj-index a { grid-template-columns: minmax(0, 1fr); padding: 0.6rem 0.7rem; }
+  .proj-index a::before { grid-row: auto; }
+}
+
 @media (max-width: 860px) {
   .intro, .about { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .intro { padding-block: 2.5rem; }
@@ -197,9 +215,23 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
       <p>For each one: the problem, what the app does, the stack and the links.</p>
     </div>
 
+    <nav class="proj-index" aria-label="Project index">
+      <ol>
+        <li><a href="#tvguard"><strong>TVGuard</strong><span>tvOS 17+ · Apple TV</span></a></li>
+        <li><a href="#wallsplit"><strong>WallSplit</strong><span>macOS · v2.0</span></a></li>
+        <li><a href="#jobtracking"><strong>JobTracking</strong><span>Web · API + SPA</span></a></li>
+        <li><a href="#rentmanager"><strong>RentManager</strong><span>Web · PWA</span></a></li>
+        <li><a href="#canalprimixplus"><strong>CanalPrimiXPlus</strong><span>Web and mobile · Expo</span></a></li>
+        <li><a href="#plateau-lettres"><strong>Letter Board</strong><span>Web · JavaScript</span></a></li>
+        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS · Apple TV</span></a></li>
+        <li><a href="#qbtbar"><strong>QbtBar</strong><span>macOS · menu bar</span></a></li>
+        <li><a href="#nas-synology"><strong>Synology NAS tools</strong><span>macOS and web · DSM API</span></a></li>
+      </ol>
+    </nav>
+
     <div class="projects">
 
-      <article class="proj">
+      <article class="proj" id="tvguard">
         <div class="fiche">
           <div>
             <h3>TVGuard</h3>
@@ -234,7 +266,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
       </article>
 
-      <article class="proj">
+      <article class="proj" id="wallsplit">
         <div class="fiche">
           <div>
             <h3>WallSplit</h3>
@@ -269,7 +301,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
       </article>
 
-      <article class="proj">
+      <article class="proj" id="jobtracking">
         <div class="fiche">
           <div>
             <h3>JobTracking</h3>
@@ -306,7 +338,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
         </div>
       </article>
 
-      <article class="proj">
+      <article class="proj" id="rentmanager">
         <div class="fiche">
           <div>
             <h3>RentManager</h3>
@@ -343,7 +375,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
     </div>
 
     <div class="minor" style="margin-top:1.5rem">
-      <article class="proj">
+      <article class="proj" id="canalprimixplus">
         <div class="fiche">
           <div>
             <h3>CanalPrimiXPlus</h3>
@@ -362,7 +394,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           </figure>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="plateau-lettres">
         <div class="fiche">
           <div>
             <h3>Letter Board</h3>
@@ -381,7 +413,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           </figure>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="retroeq">
         <div class="fiche">
           <div>
             <h3>RetroEQ</h3>
@@ -396,7 +428,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           <p>Retro audio visualizer for Apple TV with four styles: frequency bars, neon waves, VU meter and circular spectrum. tvOS gives no access to other apps' audio, so the animation is generated by oscillators and gets livelier while media is playing. The current title and artist are shown on screen.</p>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="qbtbar">
         <div class="fiche">
           <div>
             <h3>QbtBar</h3>
@@ -411,7 +443,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var
           <p>Shows a remote qBittorrent server's download and upload speed in the Mac menu bar, with session totals and the time left on the next download to finish. The menu lists free space, external IP, DHT nodes and active downloads, and opens the web UI in one click. Available as a direct download (Apple Silicon and Intel, macOS 13+); the app is not notarized, so the first launch is approved in System Settings → Privacy &amp; Security. Written in Swift with AppKit and no dependencies; the Web API session is renewed automatically when it expires.</p>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="nas-synology">
         <div class="fiche">
           <div>
             <h3>Synology NAS tools</h3>
