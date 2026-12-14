@@ -451,16 +451,18 @@ html { scroll-behavior: smooth; }
             <p class="platform">macOS et web · API DSM</p>
           </div>
           <ul class="stack">
-            <li>Electron</li><li>React</li><li>Vite</li><li>Tailwind</li><li>ApexCharts</li><li>Docker</li>
+            <li>Electron</li><li>React</li><li>Vite</li><li>Tailwind</li><li>ApexCharts</li><li>Docker</li><li>Python</li>
           </ul>
           <div class="links">
             <a href="https://github.com/xaviervitali/nas-tray" target="_blank" rel="noopener">NAS Tray sur GitHub</a>
             <a href="https://github.com/xaviervitali/nas-dashboard" target="_blank" rel="noopener">Dashboard sur GitHub</a>
+            <a href="https://github.com/xaviervitali/nas-dashboard-lite" target="_blank" rel="noopener">Dashboard lite sur GitHub</a>
           </div>
         </div>
         <div class="body">
           <p><strong>NAS Tray</strong> affiche dans la barre de menus du Mac le processeur, la mémoire, le débit réseau et la température d'un NAS Synology, avec un historique récent. Les appels à l'API passent par le process principal d'Electron.</p>
           <p><strong>Le dashboard web</strong> regroupe volumes, disques (température et état SMART), services Docker et raccourcis vers les applications du NAS. Il est servi par nginx dans un conteneur Docker sur le NAS.</p>
+          <p><strong>Le dashboard lite</strong> tient en un seul fichier Python, sans dépendance : une tuile par application avec l'état de son conteneur Docker, détection des conteneurs et de leurs ports, et lecture des logs (fichiers et conteneurs) avec filtre et rafraîchissement automatique.</p>
         </div>
       </article>
     </div>
