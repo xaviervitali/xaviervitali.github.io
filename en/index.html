@@ -223,7 +223,7 @@ html { scroll-behavior: smooth; }
         <li><a href="#rentmanager"><strong>RentManager</strong><span>Web · PWA</span></a></li>
         <li><a href="#canalprimixplus"><strong>CanalPrimiXPlus</strong><span>Web and mobile · Expo</span></a></li>
         <li><a href="#plateau-lettres"><strong>Letter Board</strong><span>Web · JavaScript</span></a></li>
-        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS · abandoned</span></a></li>
+        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS, iOS, macOS</span></a></li>
         <li><a href="#qbtbar"><strong>QbtBar</strong><span>macOS · menu bar</span></a></li>
         <li><a href="#nas-synology"><strong>Synology NAS tools</strong><span>macOS and web · DSM API</span></a></li>
       </ol>
@@ -417,16 +417,15 @@ html { scroll-behavior: smooth; }
         <div class="fiche">
           <div>
             <h3>RetroEQ</h3>
-            <p class="platform">tvOS · Apple TV</p>
+            <p class="platform">tvOS, iOS and macOS · Apple TV</p>
           </div>
-          <span class="status priv">Abandoned project</span>
           <ul class="stack">
-            <li>Swift</li><li>SwiftUI</li><li>MediaPlayer</li>
+            <li>Swift</li><li>SwiftUI</li><li>Core Audio</li><li>Accelerate</li><li>ShazamKit</li><li>Network</li><li>Bonjour</li>
           </ul>
           <div class="links"><a href="https://github.com/xaviervitali/RetroEQ" target="_blank" rel="noopener">Code on GitHub</a></div>
         </div>
         <div class="body">
-          <p>Retro audio visualizer for Apple TV with four styles: frequency bars, neon waves, VU meter and circular spectrum. The prototype runs on Apple TV and detects what is playing. The project stopped on a platform limit: tvOS gives no app access to the system audio stream, so the animation cannot truly follow the music, and title and artist are only available for Apple's Music app.</p>
+          <p>Retro audio visualizer for Apple TV with eight styles: frequency bars, neon waves, VU meter, circular spectrum, oscilloscope, waterfall, ridges and pulse rings. tvOS gives no app access to another app's sound, so the sound is captured by a sender: a Mac menu bar app (system audio captured through a Core Audio tap) or an iPhone app (microphone). The sender computes the spectrum (FFT with Accelerate), recognizes the track with ShazamKit and streams the levels to the Apple TV over UDP on the local network, where it finds the Apple TV through Bonjour.</p>
         </div>
       </article>
       <article class="proj" id="qbtbar">

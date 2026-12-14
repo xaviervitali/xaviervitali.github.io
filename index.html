@@ -223,7 +223,7 @@ html { scroll-behavior: smooth; }
         <li><a href="#rentmanager"><strong>RentManager</strong><span>Web · PWA</span></a></li>
         <li><a href="#canalprimixplus"><strong>CanalPrimiXPlus</strong><span>Web et mobile · Expo</span></a></li>
         <li><a href="#plateau-lettres"><strong>Plateau de lettres</strong><span>Web · JavaScript</span></a></li>
-        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS · abandonné</span></a></li>
+        <li><a href="#retroeq"><strong>RetroEQ</strong><span>tvOS, iOS, macOS</span></a></li>
         <li><a href="#qbtbar"><strong>QbtBar</strong><span>macOS · barre de menus</span></a></li>
         <li><a href="#nas-synology"><strong>Outils NAS Synology</strong><span>macOS et web · API DSM</span></a></li>
       </ol>
@@ -417,16 +417,15 @@ html { scroll-behavior: smooth; }
         <div class="fiche">
           <div>
             <h3>RetroEQ</h3>
-            <p class="platform">tvOS · Apple TV</p>
+            <p class="platform">tvOS, iOS et macOS · Apple TV</p>
           </div>
-          <span class="status priv">Projet abandonné</span>
           <ul class="stack">
-            <li>Swift</li><li>SwiftUI</li><li>MediaPlayer</li>
+            <li>Swift</li><li>SwiftUI</li><li>Core Audio</li><li>Accelerate</li><li>ShazamKit</li><li>Network</li><li>Bonjour</li>
           </ul>
           <div class="links"><a href="https://github.com/xaviervitali/RetroEQ" target="_blank" rel="noopener">Code sur GitHub</a></div>
         </div>
         <div class="body">
-          <p>Visualiseur audio rétro pour Apple TV, avec quatre styles : barres de fréquences, ondes néon, VU-mètre et spectre circulaire. Le prototype tourne sur Apple TV et détecte la lecture en cours. Le projet s'est arrêté sur une limite de la plateforme : tvOS ne donne à aucune app accès au flux audio du système, l'animation ne peut donc pas suivre réellement la musique, et le titre et l'artiste ne sont disponibles que pour l'app Musique d'Apple.</p>
+          <p>Visualiseur audio rétro pour Apple TV, avec huit styles : barres de fréquences, ondes néon, VU-mètre, spectre circulaire, oscilloscope, cascade, crêtes et pulsations. tvOS ne donne accès au son d'aucune autre app : le son est donc capté par un émetteur, une app de barre de menus sur Mac (capture du son du système par un tap Core Audio) ou une app iPhone (micro). L'émetteur calcule le spectre (FFT avec Accelerate), reconnaît le morceau avec ShazamKit et envoie les niveaux en UDP à l'Apple TV, qu'il trouve sur le réseau local grâce à Bonjour.</p>
         </div>
       </article>
       <article class="proj" id="qbtbar">
