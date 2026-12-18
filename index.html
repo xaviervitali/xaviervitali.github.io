@@ -309,7 +309,7 @@ html { scroll-behavior: smooth; }
           </div>
           <span class="status ok">Code public</span>
           <ul class="stack">
-            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Claude</li><li>ChatGPT</li><li>Mistral AI</li><li>Angular 19</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
+            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Claude</li><li>ChatGPT</li><li>Mistral AI</li><li>Angular 19</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li><li>Agent IA</li>
           </ul>
           <div class="links">
             <a href="https://job-tracking-front.xaver-vitali.ovh/" target="_blank" rel="noopener">Ouvrir l'application</a>
@@ -329,6 +329,8 @@ html { scroll-behavior: smooth; }
               <li>Préparation d'une candidature en un clic : choix du CV le plus proche de l'offre, lettre de motivation, ouverture de l'offre et suivi créé automatiquement.</li>
               <li>Lettres de motivation par IA avec la clé API de chaque utilisateur, au choix Claude, ChatGPT ou Mistral, chiffrée sur le serveur et soumise à un quota quotidien.</li>
               <li>CVthèque avec liens de partage temporaires et signés pour les recruteurs ; carnet d'adresses exportable et rappels.</li>
+              <li>Agent IA quotidien : une tâche planifiée Claude lit les alertes emploi reçues par mail, trie et note les offres de 1 à 5 selon les critères de l'utilisateur, écarte les doublons et les enregistre via l'API ; le suivi se met à jour depuis les mails de confirmation, de refus ou d'entretien. Il ne postule jamais à la place de l'utilisateur.</li>
+              <li>Clés d'accès dédiées aux agents (en-tête <code>X-API-Key</code>), séparées du JWT : stockées hachées, avec expiration et révocation depuis le profil, et sans droit de créer d'autres clés.</li>
             </ul>
           </div>
           <figure class="demo">
@@ -478,7 +480,7 @@ html { scroll-behavior: smooth; }
         <ul>
           <li>Symfony<small>API Platform, Doctrine, Messenger</small></li>
           <li>PHP</li>
-          <li>API REST<small>authentification JWT, OAuth Google</small></li>
+          <li>API REST<small>authentification JWT, OAuth Google, clés d'API pour agents</small></li>
           <li>MySQL, SQL</li>
           <li>Tâches planifiées (cron)</li>
         </ul>
@@ -506,6 +508,7 @@ html { scroll-behavior: smooth; }
         <ul>
           <li>Docker, Git, Linux</li>
           <li>API d'IA<small>Mistral, Anthropic</small></li>
+          <li>Agents IA<small>Claude, tâches planifiées, conception d'instructions</small></li>
           <li>Supabase</li>
           <li>Electron</li>
           <li>Google Apps Script</li>

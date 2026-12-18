@@ -309,7 +309,7 @@ html { scroll-behavior: smooth; }
           </div>
           <span class="status ok">Public code</span>
           <ul class="stack">
-            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Claude</li><li>ChatGPT</li><li>Mistral AI</li><li>Angular 19</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li>
+            <li>Symfony</li><li>API Platform</li><li>Doctrine</li><li>JWT</li><li>Claude</li><li>ChatGPT</li><li>Mistral AI</li><li>Angular 19</li><li>PrimeNG</li><li>Tailwind</li><li>Chart.js</li><li>AI agent</li>
           </ul>
           <div class="links">
             <a href="https://job-tracking-front.xaver-vitali.ovh/" target="_blank" rel="noopener">Open the app</a>
@@ -329,6 +329,8 @@ html { scroll-behavior: smooth; }
               <li>One-click application prep: picks the CV that best matches the offer, drafts the cover letter, opens the offer and starts the tracking.</li>
               <li>AI cover letters using each user's own API key, from Claude, ChatGPT or Mistral, encrypted on the server and capped daily.</li>
               <li>CV library with signed, expiring share links for recruiters; exportable address book and reminders.</li>
+              <li>Daily AI agent: a scheduled Claude task reads job-alert emails, filters and scores offers from 1 to 5 against the user's criteria, drops duplicates and saves them through the API; tracking updates itself from confirmation, rejection and interview emails. It never applies on the user's behalf.</li>
+              <li>Dedicated access keys for agents (<code>X-API-Key</code> header), separate from JWT: stored hashed, with expiry and revocation from the profile, and unable to create further keys.</li>
             </ul>
           </div>
           <figure class="demo">
@@ -478,7 +480,7 @@ html { scroll-behavior: smooth; }
         <ul>
           <li>Symfony<small>API Platform, Doctrine, Messenger</small></li>
           <li>PHP</li>
-          <li>API REST<small>JWT authentication, Google OAuth</small></li>
+          <li>API REST<small>JWT authentication, Google OAuth, API keys for agents</small></li>
           <li>MySQL, SQL</li>
           <li>Scheduled jobs (cron)</li>
         </ul>
@@ -506,6 +508,7 @@ html { scroll-behavior: smooth; }
         <ul>
           <li>Docker, Git, Linux</li>
           <li>AI APIs<small>Mistral, Anthropic</small></li>
+          <li>AI agents<small>Claude, scheduled tasks, prompt design</small></li>
           <li>Supabase</li>
           <li>Electron</li>
           <li>Google Apps Script</li>
